@@ -1,0 +1,7 @@
+# Eve's UCI rankings. Filled in once a week by scripts/fetch_uci.py.
+# Can be edited by hand; the next successful update overwrites it.
+# The rankings box stays hidden on the site while this list is empty.
+{
+  "updated": "",
+  "rankings": []
+}

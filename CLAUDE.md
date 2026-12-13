@@ -12,6 +12,10 @@ Eve is not a programmer. Keep changes small and in the content files.
 - `_data/profile.yml`: bio, team, facts, the highlight boxes, `hero_photo`.
 - `_data/references.yml`: names and roles only. Never add phone numbers or
   emails for references.
+- `_data/uci.yml`: Eve's UCI road and track rankings. Filled in every Wednesday
+  by `scripts/fetch_uci.py` (`.github/workflows/uci.yml`) from UCI DataRide.
+  If the fetch fails the file is left alone, so the last numbers stay. Can be
+  edited by hand. The rankings box hides itself while `rankings` is empty.
 - `images/gallery/`: every image in here shows in the gallery automatically.
 - `_data/posts.yml`: the latest Substack posts shown on the homepage. Rebuilt
   on every publish by `scripts/fetch_substack.py` from the live feed, or from

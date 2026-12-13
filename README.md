@@ -14,6 +14,7 @@ You never need to touch the design files.
 | Power numbers | `_data/power.yml` |
 | Bio, team, highlight boxes, top photo | `_data/profile.yml` |
 | References | `_data/references.yml` |
+| UCI ranking boxes | Automatic every Wednesday. To refresh now: Actions → **Update UCI points** → **Run workflow**. Or edit `_data/uci.yml` by hand |
 | Photo gallery | Add or delete photos in `images/gallery/` |
 | Blog posts on the homepage | Run `./scripts/update-blog.sh` on a home computer after posting (Substack blocks GitHub from fetching it directly) |
 

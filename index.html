@@ -54,6 +54,23 @@ layout: null
   {%- endfor %}
 </section>
 
+{%- assign uci = site.data.uci -%}
+{%- if uci.rankings.size > 0 %}
+<section class="uci" aria-label="UCI rankings">
+  <h2>UCI ranking</h2>
+  <div class="uci-grid">
+    {%- for r in uci.rankings limit: 4 %}
+    <a class="hl" href="{{ r.url }}">
+      <span class="tag {{ r.discipline }}">{{ r.discipline }}</span>
+      <strong>#{{ r.rank }}</strong>
+      <span>{{ r.ranking }}{% if r.points %} · {{ r.points }} pts{% endif %}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- if uci.updated != "" %}<p class="muted small">Updated {{ uci.updated }}, from UCI DataRide</p>{% endif %}
+</section>
+{%- endif %}
+
 <section class="section" id="results">
   <div class="section-head">
     <h2>Results</h2>
