@@ -8,28 +8,28 @@
       "discipline": "track",
       "ranking": "UCI Women Junior Endurance Ranking",
       "rank": 44,
-      "points": 1011.0,
+      "points": 1011,
       "url": "https://dataride.uci.ch/iframe/RankingDetails/324?disciplineId=9&groupId=190&momentId=208196&disciplineSeasonId=461&rankingTypeId=1&categoryId=25&raceTypeId=0"
     },
     {
       "discipline": "track",
       "ranking": "Women Junior Madison UCI Ranking",
       "rank": 103,
-      "points": 80.0,
+      "points": 80,
       "url": "https://dataride.uci.ch/iframe/RankingDetails/215?disciplineId=9&groupId=135&momentId=208188&disciplineSeasonId=461&rankingTypeId=1&categoryId=25&raceTypeId=48"
     },
     {
       "discipline": "track",
       "ranking": "Women Elite Madison UCI Ranking",
       "rank": 224,
-      "points": 155.0,
+      "points": 155,
       "url": "https://dataride.uci.ch/iframe/RankingDetails/214?disciplineId=9&groupId=133&momentId=208187&disciplineSeasonId=461&rankingTypeId=1&categoryId=23&raceTypeId=48"
     },
     {
       "discipline": "track",
       "ranking": "UCI Women Elite Endurance Ranking",
       "rank": 261,
-      "points": 407.0,
+      "points": 407,
       "url": "https://dataride.uci.ch/iframe/RankingDetails/322?disciplineId=9&groupId=188&momentId=208198&disciplineSeasonId=461&rankingTypeId=1&categoryId=23&raceTypeId=0"
     }
   ]

@@ -123,6 +123,14 @@ def ranking_link(r):
     return f"{BASE}/RankingDetails/{r['Id']}?{q}"
 
 
+def whole(points):
+    """1011.0 -> 1011, 12.5 -> 12.5 (so the site doesn't show "1011.0 pts")."""
+    if points is None:
+        return None
+    p = round(float(points), 2)
+    return int(p) if p == int(p) else p
+
+
 def main():
     results = []
     for discipline, did in DISCIPLINES.items():
@@ -148,7 +156,7 @@ def main():
                 "discipline": discipline,
                 "ranking": name,
                 "rank": int(row["Rank"]),
-                "points": round(float(points), 2) if points is not None else None,
+                "points": whole(points),
                 "url": ranking_link(ranking),
             })
 
