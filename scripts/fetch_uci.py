@@ -11,6 +11,7 @@ blocks GitHub, or changes its layout), _data/uci.yml is left as it is, so the
 website keeps showing the last good numbers. The file can also be edited by hand.
 """
 import json
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -58,24 +59,79 @@ def records(data):
             yield from records(v)
 
 
+def get_text(path):
+    request = urllib.request.Request(f"{BASE}/{path}", headers=HEADERS)
+    with urllib.request.urlopen(request, timeout=30) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def try_json(label, fn):
+    """Run one lookup, log a short preview, and return its answer (or None)."""
+    try:
+        answer = fn()
+    except Exception as err:
+        print(f"  {label}: failed ({err})")
+        return None
+    print(f"  {label}: {json.dumps(answer)[:600]}")
+    return answer
+
+
+def season_ids(discipline_id):
+    """Season ids for a discipline, newest first. UCI wants one to list rankings."""
+    ids = []
+    for label, fn in (
+        ("GetDisciplineSeasons POST", lambda: post("GetDisciplineSeasons/", {"disciplineId": discipline_id})),
+        ("GetDisciplineSeasons GET", lambda: json.loads(get_text(f"GetDisciplineSeasons/?disciplineId={discipline_id}"))),
+    ):
+        answer = try_json(label, fn)
+        for r in records(answer):
+            sid = field(r, "Id", "DisciplineSeasonId", "SeasonId", "Value")
+            year = field(r, "Year", "Season", "Name", "Text")
+            if isinstance(sid, int) and sid not in [i for _, i in ids]:
+                ids.append((str(year or ""), sid))
+        if ids:
+            break
+    if not ids:
+        # Fall back to the season menu on the rankings page itself.
+        try:
+            html = get_text(f"Rankings/{discipline_id}")
+            print(f"  Rankings page: {len(html)} chars; iframe paths: "
+                  f"{sorted(set(re.findall(r'/iframe/[A-Za-z]+', html)))[:30]}")
+            for value, text in re.findall(r'<option[^>]*value="(\d+)"[^>]*>\s*([^<]*)', html):
+                ids.append((text.strip(), int(value)))
+        except Exception as err:
+            print(f"  Rankings page: failed ({err})")
+    # Newest season first: prefer the label with the highest year, then the highest id.
+    ids.sort(key=lambda t: (max(map(int, re.findall(r"20\d\d", t[0])), default=0), t[1]), reverse=True)
+    print(f"  seasons found: {ids[:6]}")
+    return [sid for _, sid in ids]
+
+
 def women_rankings(discipline_id):
     """The individual women's rankings for a discipline (junior and elite)."""
-    data = post("RankingsDiscipline/", {"disciplineId": discipline_id, "take": 200,
-                                        "skip": 0, "page": 1, "pageSize": 200})
+    base = {"disciplineId": discipline_id, "take": 200, "skip": 0, "page": 1, "pageSize": 200}
+    attempts = [dict(base)]
+    for sid in season_ids(discipline_id)[:2]:
+        attempts.append(dict(base, disciplineSeasonId=sid, raceTypeId=0, categoryId=0))
+        attempts.append(dict(base, disciplineSeasonId=sid))
     found = {}
-    for r in records(data):
-        rid = field(r, "Id", "RankingId")
-        name = field(r, "RankingName", "Name", "Title")
-        if rid is None or not isinstance(name, str):
-            continue
-        low = name.lower()
-        if "women" not in low or any(w in low for w in ("team", "nation", "para")):
-            continue
-        found[rid] = r
+    for form in attempts:
+        data = try_json(f"RankingsDiscipline {form}", lambda: post("RankingsDiscipline/", form))
+        for r in records(data):
+            rid = field(r, "Id", "RankingId")
+            name = field(r, "RankingName", "Name", "Title")
+            if rid is None or not isinstance(name, str):
+                continue
+            low = name.lower()
+            if "women" not in low or any(w in low for w in ("team", "nation", "para")):
+                continue
+            if form.get("disciplineSeasonId") and field(r, "DisciplineSeasonId", "SeasonId") is None:
+                r["DisciplineSeasonId"] = form["disciplineSeasonId"]
+            found[rid] = r
+        if found:
+            break
     if not found:
-        # Show what UCI sent back, so the matching above can be fixed.
-        print(f"::warning::No women's rankings recognised. UCI answered: "
-              f"{json.dumps(data)[:3000]}")
+        print("::warning::No women's rankings recognised in any UCI answer above.")
     return list(found.values())
 
 
