@@ -5,6 +5,45 @@
 # All results are Junior category unless a 'category' line is added.
 
 - year: 2026
+  event: "Milton C2 (UCI Class 2)"
+  race: "Omnium"
+  discipline: track
+  place: 4
+  category: "Elite"
+  note: "Elite women, 120 pts"
+
+- year: 2026
+  event: "Milton C2 (UCI Class 2)"
+  race: "Elimination Race"
+  discipline: track
+  place: 1
+  category: "Elite"
+  note: "Elite women"
+
+- year: 2026
+  event: "Milton C2 (UCI Class 2)"
+  race: "Junior Points Race"
+  discipline: track
+  place: 1
+  note: "Exhibition race, in the rainbow jersey"
+
+- year: 2026
+  event: "Milton C2 (UCI Class 2)"
+  race: "Points Race"
+  discipline: track
+  place: 2
+  category: "Elite"
+  note: "Elite women, 29 pts"
+
+- year: 2026
+  event: "Milton C2 (UCI Class 2)"
+  race: "Scratch Race"
+  discipline: track
+  place: 5
+  category: "Elite"
+  note: "Elite women"
+
+- year: 2026
   event: "UCI Junior Track World Championships"
   race: "Points Race"
   discipline: track
