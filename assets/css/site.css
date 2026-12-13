@@ -89,6 +89,14 @@ h1, h2, h3, h4 { font-family: var(--head); line-height: 1; margin: 0; text-trans
   linear-gradient(90deg, var(--uci-blue) 0 20%, var(--uci-red) 20% 40%, var(--uci-black) 40% 60%, var(--uci-yellow) 60% 80%, var(--uci-green) 80%) top / 100% 6px no-repeat,
   var(--card); }
 
+/* UCI ranking boxes (filled from _data/uci.yml) */
+.uci { max-width: 1200px; margin: 56px auto 0; padding: 0 clamp(16px, 4vw, 48px); }
+.uci h2 { font: 800 22px/1 var(--head); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 14px; }
+.uci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 10px; }
+.uci .hl { color: inherit; text-decoration: none; }
+.uci .hl:hover strong { text-decoration: underline; }
+.uci .hl .tag { align-self: flex-start; color: #fff; }
+
 /* Sections */
 .section { padding: 80px clamp(16px, 4vw, 48px); max-width: 1200px; margin: 0 auto; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; }
