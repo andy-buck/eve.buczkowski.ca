@@ -65,15 +65,17 @@ def women_rankings(discipline_id):
     found = {}
     for r in records(data):
         rid = field(r, "Id", "RankingId")
-        name = field(r, "RankingName", "Name")
-        if rid is None or not isinstance(name, str) or field(r, "MomentId") is None:
+        name = field(r, "RankingName", "Name", "Title")
+        if rid is None or not isinstance(name, str):
             continue
         low = name.lower()
         if "women" not in low or any(w in low for w in ("team", "nation", "para")):
             continue
-        if field(r, "RankingTypeId") not in (None, 1):  # 1 = individual
-            continue
         found[rid] = r
+    if not found:
+        # Show what UCI sent back, so the matching above can be fixed.
+        print(f"::warning::No women's rankings recognised. UCI answered: "
+              f"{json.dumps(data)[:3000]}")
     return list(found.values())
 
 
@@ -95,7 +97,9 @@ def eve_in(ranking, discipline_id):
     for i, (name, value) in enumerate(filters):
         form[f"filter[filters][{i}][field]"] = name
         form[f"filter[filters][{i}][value]"] = value
-    for row in records(post("ObjectRankings/", form)):
+    answer = post("ObjectRankings/", form)
+    print(f"    {field(ranking, 'RankingName', 'Name', 'Title')}: {json.dumps(answer)[:400]}")
+    for row in records(answer):
         who = str(field(row, "DisplayName", "FullName", "IndividualFullName", "Name") or "").upper()
         if LAST_NAME in who and FIRST_NAME in who and field(row, "Rank") is not None:
             return row
